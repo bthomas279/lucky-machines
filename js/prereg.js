@@ -9,7 +9,7 @@ export const PREREG = {
 
   // A commit can't contain its own hash. After the pre-registration commit,
   // paste its hash here in a LATER commit (`git log -1 --format=%H`).
-  commitHash: 'git log -1 --format=%H',
+  commitHash: '9b99171140834288521bd15ea63aca22c2b4b63b',
 
   hypotheses: [
     {
