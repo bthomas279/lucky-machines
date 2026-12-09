@@ -319,11 +319,10 @@ function finishScreen(session, { returning }) {
            decision. Your results are anonymous. Please don't tell other players about this until
            they've played.</p>
       </div>
-      ${sendButtonsHtml()}
       ${returning ? '<button class="btn link" type="button" data-action="new-game">Start a new game</button>' : ''}
     </section>`);
 
-  // One click handler for both sets of buttons.
+  // One click handler for the send buttons and "Start a new game".
   app.querySelector('.finish').addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
     if (!button) return;

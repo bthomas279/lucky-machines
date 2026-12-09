@@ -54,16 +54,41 @@ Participants finish on a screen with two buttons:
 A backup copy also stays in their browser. If they lose it, reopening the link
 shows the finish screen again.
 
+## Researcher dashboard
+
+Open <http://localhost:8000/researcher.html> (or `/researcher.html` on the live site).
+Nothing is uploaded: loaded data stays in that browser tab, and a refresh clears it.
+
+1. **Load data:** drop `results-*.json` files, or paste `LM1:` codes and press *Load codes*.
+2. Test sessions (`?test=1`) are excluded unless *Include test sessions* is ticked.
+3. Incomplete sessions are listed but never analysed (the pre-registered exclusion rule).
+4. *Load simulated demo* is for development only: it shows a red
+   **SIMULATED DATA** banner, and real and simulated data are never mixed.
+
+## Tests
+
+```
+node --test
+```
+
+These check the model equations, the tie rule, the chance level, parameter
+recovery, lose/win-shift counting and the codec round trip. They need Node 18+
+and nothing else.
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The participant page (the only page participants see) |
-| `css/style.css` | Styles; phone first |
+| `researcher.html` | Researcher dashboard (never linked from `index.html`) |
+| `css/style.css` | Participant styles; phone first |
+| `css/researcher.css` | Dashboard styles; built for 1920 × 1080 screen recording |
 | `js/config.js` | Every fixed number: rounds, payout rates, names, prime text, model defaults |
-| `js/prereg.js` | Pre-registered hypotheses and date |
+| `js/prereg.js` | Pre-registered hypotheses, date and commit hash |
 | `js/rng.js` | Seeded random numbers (mulberry32), so any session can be audited |
 | `js/game.js` | Participant flow and data capture |
-| `js/codec.js` | Results file and `LM1:` code encoding / decoding |
-
-Phase 2 adds `researcher.html`, the model, tests and simulated data.
+| `js/codec.js` | Results file and `LM1:` code encoding / decoding, plus validation |
+| `js/model.js` | The Q-learning model, fitting, metrics and hypothesis labels (no DOM; also runs in Node) |
+| `js/simulate.js` | SIMULATED participants, for testing only |
+| `js/researcher.js` | Dashboard loading, views and charts |
+| `tests/model.test.js` | Unit tests (`node --test`) |

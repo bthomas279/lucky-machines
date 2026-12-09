@@ -79,6 +79,48 @@ export function decodeCode(text) {
   };
 }
 
+// Checks a loaded session before the dashboard uses it.
+// errors: problems that make the file unusable (it is rejected).
+// complete: all 3 rounds have 30 trials and the session has a finish time.
+// Incomplete sessions are listed but excluded from results (exclusion rule).
+const EXPECTED = { control: 3, primed: 3, overload: 9 };
+const PULLS_PER_ROUND = 30;
+
+export function validateSession(s) {
+  const errors = [];
+  if (!s || typeof s !== 'object') return { errors: ['not a results object'], complete: false };
+  if (s.schemaVersion !== 1) errors.push(`schemaVersion is ${s.schemaVersion}, expected 1`);
+  if (typeof s.participantId !== 'string') errors.push('missing participantId');
+  if (!Array.isArray(s.rounds)) return { errors: [...errors, 'missing rounds'], complete: false };
+
+  const types = s.rounds.map((r) => r && r.type).sort().join(',');
+  if (types !== 'control,overload,primed') errors.push(`rounds should be control, primed, overload (found: ${types || 'none'})`);
+
+  for (const round of s.rounds) {
+    const machines = round && round.machines;
+    const want = EXPECTED[round && round.type];
+    if (!want) continue;
+    if (!Array.isArray(machines) || machines.length !== want) {
+      errors.push(`${round.type} round should have ${want} machines`);
+      continue;
+    }
+    if (machines.some((m) => typeof m.id !== 'string' || typeof m.p !== 'number')) {
+      errors.push(`${round.type} round has a machine without an id or p`);
+    }
+    if (round.type === 'primed' && machines.filter((m) => m.primed).length !== 1) {
+      errors.push('primed round should have exactly one primed machine');
+    }
+    const ids = new Set(machines.map((m) => m.id));
+    if (!Array.isArray(round.trials) || round.trials.some((t) => !ids.has(t.choice) || (t.reward !== 0 && t.reward !== 1))) {
+      errors.push(`${round.type} round has a trial with an unknown machine or a bad reward`);
+    }
+  }
+
+  const complete = errors.length === 0 && Boolean(s.finishedAt)
+    && s.rounds.every((r) => r.trials.length === PULLS_PER_ROUND);
+  return { errors, complete };
+}
+
 function bit(value) {
   return value ? 1 : 0;
 }

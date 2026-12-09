@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lucky Machines: researcher dashboard</title>
+  <link rel="stylesheet" href="css/researcher.css">
+</head>
+<body>
+  <!-- Researcher dashboard. Holds no data until files are loaded locally. -->
+  <div id="sim-banner" class="sim-banner" hidden>SIMULATED DATA, NOT REAL PARTICIPANTS</div>
+
+  <div class="layout">
+    <nav id="nav" class="nav" aria-label="Views">
+      <div class="brand">Lucky Machines<br><span>Researcher dashboard</span></div>
+      <a href="#data" data-view="data">Load data</a>
+      <a href="#prereg" data-view="prereg">1 · Pre-registration</a>
+      <a href="#replay" data-view="replay">2 · Session replay</a>
+      <a href="#predictability" data-view="predictability">3 · Predictability (H1)</a>
+      <a href="#priming" data-view="priming">4 · Priming (H2)</a>
+      <a href="#overload" data-view="overload">5 · Choice overload (H3)</a>
+      <a href="#loss" data-view="loss">6 · Loss sensitivity (H4)</a>
+      <a href="#verdict" data-view="verdict">7 · Verdict</a>
+      <div id="nav-count" class="nav-count"></div>
+    </nav>
+    <main id="view" class="view"></main>
+  </div>
+
+  <!-- Chart.js is a plain script (window.Chart); the dashboard code is a module. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/researcher.js"></script>
+</body>
+</html>
